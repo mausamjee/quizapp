@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Quiz | Quiz App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/dashboard">Quiz Admin</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Create New Quiz</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/admin/quizzes}" method="post" th:object="${quiz}">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="title" class="form-label">Quiz Title</label>
+                                <input type="text" class="form-control" id="title" th:field="*{title}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category" th:field="*{category.id}" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="durationMinutes" class="form-label">Duration (Minutes)</label>
+                                <input type="number" class="form-control" id="durationMinutes" th:field="*{durationMinutes}" required min="1">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="passingMarks" class="form-label">Passing Percentage</label>
+                                <input type="number" class="form-control" id="passingMarks" th:field="*{passingMarks}" required min="1" max="100">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="maxAttempts" class="form-label">Max Attempts</label>
+                                <input type="number" class="form-control" id="maxAttempts" th:field="*{maxAttempts}" required min="1">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" th:field="*{status}" required>
+                                <option value="DRAFT">Draft</option>
+                                <option value="PUBLISHED">Published</option>
+                            </select>
+                        </div>
+                        
+                        <div th:if="${#lists.isEmpty(categories)}" class="alert alert-warning">
+                            <strong>Note:</strong> You must create a category before publishing a quiz.
+                        </div>
+
+                        <button type="submit" class="btn btn-success" th:disabled="${#lists.isEmpty(categories)}">Save Quiz</button>
+                        <a href="/admin/quizzes" class="btn btn-secondary ms-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
